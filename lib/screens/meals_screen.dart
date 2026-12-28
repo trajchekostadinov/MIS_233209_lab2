@@ -32,7 +32,7 @@ class _MealsScreenState extends State<MealsScreen> {
       appBar: AppBar(title: Text(widget.category)),
       body: Column(
         children: [
-          SearchField(hint: 'Пребарај јадења', onChanged: _search),
+          SearchField(hint: 'Search meals', onChanged: _search),
           Expanded(
             child: FutureBuilder<List<Meal>>(
               future: _future,
@@ -42,11 +42,11 @@ class _MealsScreenState extends State<MealsScreen> {
                 }
                 if (snapshot.hasError) {
                   return const Center(
-                      child: Text('Не може да се вчита. Проверете интернет.'));
+                      child: Text('Cannot load, check network connection'));
                 }
                 final meals = snapshot.data!;
                 if (meals.isEmpty) {
-                  return const Center(child: Text('Нема пронајдени јадења.'));
+                  return const Center(child: Text('No meals found'));
                 }
                 return GridView.builder(
                   padding: const EdgeInsets.all(8),

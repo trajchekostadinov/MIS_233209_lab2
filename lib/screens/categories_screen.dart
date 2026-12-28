@@ -4,7 +4,7 @@ import '../services/api_service.dart';
 import '../widgets/category_card.dart';
 import '../widgets/search_field.dart';
 import 'meals_screen.dart';
-import 'recipe_screen.dart';
+import '../widgets/random_button.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -21,25 +21,13 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Категории'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.shuffle),
-            tooltip: 'Рандом рецепт на денот',
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) =>
-                    RecipeScreen(load: ApiService().getRandomRecipe),
-              ),
-            ),
-          ),
-        ],
+        title: const Text('Categories'),
+       actions: const [RandomButton()],
       ),
       body: Column(
         children: [
           SearchField(
-            hint: 'Пребарај категории',
+            hint: 'Search categories',
             onChanged: (value) => setState(() => _query = value.toLowerCase()),
           ),
           Expanded(
@@ -48,7 +36,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
                   return const Center(
-                      child: Text('Не може да се вчита. Проверете интернет.'));
+                      child: Text('Cannot load, check network connection'));
                 }
                 if (!snapshot.hasData) {
                   return const Center(child: CircularProgressIndicator());

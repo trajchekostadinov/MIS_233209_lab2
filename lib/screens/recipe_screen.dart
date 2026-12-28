@@ -19,7 +19,7 @@ class _RecipeScreenState extends State<RecipeScreen> {
         mode: LaunchMode.externalApplication);
     if (!opened && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Линкот не може да се отвори.')));
+          const SnackBar(content: Text('Cannot load link')));
     }
   }
 
@@ -27,13 +27,13 @@ class _RecipeScreenState extends State<RecipeScreen> {
   Widget build(BuildContext context) {
     final styles = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Рецепт')),
+      appBar: AppBar(title: const Text('Recipe')),
       body: FutureBuilder<Recipe>(
         future: _future,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             return const Center(
-                child: Text('Не може да се вчита. Проверете интернет.'));
+                child: Text('Cannot load, check network connections'));
           }
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
@@ -46,17 +46,17 @@ class _RecipeScreenState extends State<RecipeScreen> {
               const SizedBox(height: 16),
               Text(recipe.name, style: styles.headlineSmall),
               const SizedBox(height: 16),
-              Text('Состојки', style: styles.titleLarge),
+              Text('Ingredients', style: styles.titleLarge),
               for (final item in recipe.ingredients) Text('• $item'),
               const SizedBox(height: 16),
-              Text('Инструкции', style: styles.titleLarge),
+              Text('Instructions', style: styles.titleLarge),
               Text(recipe.instructions),
               if (recipe.youtube.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 FilledButton.icon(
                   onPressed: () => _openYoutube(recipe.youtube),
                   icon: const Icon(Icons.play_arrow),
-                  label: const Text('Гледај на YouTube'),
+                  label: const Text('Watch on Youtube'),
                 ),
               ],
             ],

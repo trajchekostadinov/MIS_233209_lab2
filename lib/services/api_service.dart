@@ -31,7 +31,6 @@ class ApiService {
         .toList();
   }
 
-  // search.php пребарува низ сите јадења, па филтрираме по категорија.
   Future<List<Meal>> searchMeals(String text, String category) async {
     final data = await _get('search.php', {'s': text});
     return ((data['meals'] ?? []) as List)
