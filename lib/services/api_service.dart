@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/category.dart';
+import '../models/meal.dart';
 
 class ApiService {
   static const _base = 'www.themealdb.com';
@@ -19,6 +20,22 @@ class ApiService {
     final data = await _get('categories.php');
     return (data['categories'] as List)
         .map((e) => Category.fromJson(e))
+        .toList();
+  }
+
+  Future<List<Meal>> getMeals(String category) async {
+    final data = await _get('filter.php', {'c': category});
+    return ((data['meals'] ?? []) as List)
+        .map((e) => Meal.fromJson(e))
+        .toList();
+  }
+
+  // search.php пребарува низ сите јадења, па филтрираме по категорија.
+  Future<List<Meal>> searchMeals(String text, String category) async {
+    final data = await _get('search.php', {'s': text});
+    return ((data['meals'] ?? []) as List)
+        .where((e) => e['strCategory'] == category)
+        .map((e) => Meal.fromJson(e))
         .toList();
   }
 }

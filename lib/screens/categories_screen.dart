@@ -3,6 +3,7 @@ import '../models/category.dart';
 import '../services/api_service.dart';
 import '../widgets/category_card.dart';
 import '../widgets/search_field.dart';
+import 'meals_screen.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -46,6 +47,12 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                   itemBuilder: (context, i) => CategoryCard(
                     category: items[i],
                     onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => MealsScreen(category: items[i].name),
+                        ),
+                      );
                     },
                   ),
                 );
