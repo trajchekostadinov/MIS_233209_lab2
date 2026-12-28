@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/category.dart';
 import '../models/meal.dart';
+import '../models/recipe.dart';
 
 class ApiService {
   static const _base = 'www.themealdb.com';
@@ -37,5 +38,10 @@ class ApiService {
         .where((e) => e['strCategory'] == category)
         .map((e) => Meal.fromJson(e))
         .toList();
+  }
+
+  Future<Recipe> getRecipe(String id) async {
+    final data = await _get('lookup.php', {'i': id});
+    return Recipe.fromJson(data['meals'][0]);
   }
 }

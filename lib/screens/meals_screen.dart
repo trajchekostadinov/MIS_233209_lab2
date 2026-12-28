@@ -3,6 +3,7 @@ import '../models/meal.dart';
 import '../services/api_service.dart';
 import '../widgets/meal_card.dart';
 import '../widgets/search_field.dart';
+import 'recipe_screen.dart';
 
 class MealsScreen extends StatefulWidget {
   final String category;
@@ -58,6 +59,13 @@ class _MealsScreenState extends State<MealsScreen> {
                   itemBuilder: (context, i) => MealCard(
                     meal: meals[i],
                     onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => RecipeScreen(
+                              load: () => _api.getRecipe(meals[i].id)),
+                        ),
+                      );
                     },
                   ),
                 );
