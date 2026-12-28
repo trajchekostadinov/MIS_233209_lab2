@@ -44,4 +44,9 @@ class ApiService {
     final data = await _get('lookup.php', {'i': id});
     return Recipe.fromJson(data['meals'][0]);
   }
+
+  Future<Recipe> getRandomRecipe() async {
+    final data = await _get('random.php');
+    return Recipe.fromJson(data['meals'][0]);
+  }
 }

@@ -4,6 +4,7 @@ import '../services/api_service.dart';
 import '../widgets/category_card.dart';
 import '../widgets/search_field.dart';
 import 'meals_screen.dart';
+import 'recipe_screen.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -21,6 +22,19 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Категории'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.shuffle),
+            tooltip: 'Рандом рецепт на денот',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) =>
+                    RecipeScreen(load: ApiService().getRandomRecipe),
+              ),
+            ),
+          ),
+        ],
       ),
       body: Column(
         children: [
